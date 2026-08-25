@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #080c14;
+  color: #f8fafc;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glassmorphic & Bento Surface Classes */
+@layer components {
+  .bento-card {
+    @apply relative overflow-hidden rounded-bento border border-border/80 bg-card/90 backdrop-blur-xl p-6 shadow-bento transition-all duration-300;
+  }
+  .bento-card:hover {
+    @apply border-border-light bg-card-hover/90 shadow-bentoHover -translate-y-0.5;
+  }
+  
+  .glass-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium backdrop-blur-md;
+  }
+
+  .accent-cyan {
+    @apply border-cyan/30 shadow-glowCyan;
+  }
+  .accent-emerald {
+    @apply border-emerald/30 shadow-glowEmerald;
+  }
+  .accent-violet {
+    @apply border-violet/30 shadow-glowViolet;
+  }
+  .accent-amber {
+    @apply border-amber/30 shadow-glowAmber;
+  }
+}
+
+/* Slim scrollbar for tables and charts */
+.thin-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #2a3a5e;
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3b5080;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 20, 36, 0.4);
+}
+
+/* Dark mode native date picker indicator */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(0.8) sepia(1) saturate(5) hue-rotate(180deg);
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Subtle background grid pattern */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

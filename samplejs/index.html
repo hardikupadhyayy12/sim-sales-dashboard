@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Dashboard · Executive Analytics</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <!-- ============================ HEADER ============================ -->
+  <header id="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="20" x2="12" y2="10"></line>
+            <line x1="18" y1="20" x2="18" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="16"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Sales Dashboard</h1>
+          <div class="brand-sub">
+            <span>Executive analytics</span>
+            <span class="pill pill-live" id="livePill">
+              <span class="dot"></span> Live
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <input type="date" id="dateInput" class="date-input"
+               min="2026-01-01" max="2026-05-31" value="2026-05-31"
+               aria-label="Report date">
+
+        <button id="refreshBtn" class="btn btn-outline" aria-label="Refresh data">
+          <svg class="icon-refresh" width="16" height="16" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span class="btn-label">Refresh</span>
+        </button>
+
+        <button id="exportBtn" class="btn btn-primary" aria-label="Export CSV">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-label">Export CSV</span>
+        </button>
+
+        <div class="user-block">
+          <div class="user-meta">
+            <div class="user-name">Krishna Gupta</div>
+            <div class="user-updated">Updated <span id="lastUpdated">—</span></div>
+          </div>
+          <div class="user-avatar">KG</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ MAIN ============================ -->
+  <main>
+    <!-- Error banner (hidden unless an API call fails) -->
+    <div id="errorBanner" class="error-banner" hidden role="alert"></div>
+
+    <!-- KPI cards -->
+    <section id="kpis" class="grid-4" aria-label="Key performance indicators"></section>
+
+    <!-- Leaderboard + Top performer -->
+    <section id="mid" class="grid-mid">
+      <div id="leaderboard"></div>
+      <div id="topPerformer"></div>
+    </section>
+
+    <!-- Charts -->
+    <section id="charts" class="grid-2">
+      <div class="card card-hover">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Daily Sales</h2>
+            <p class="chart-sub">Revenue &amp; orders this month</p>
+          </div>
+          <span class="legend"><span class="legend-dot legend-primary"></span> Revenue</span>
+        </div>
+        <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
+      </div>
+      <div class="card card-hover">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Monthly Sales</h2>
+            <p class="chart-sub">Order volume trend</p>
+          </div>
+          <span class="legend"><span class="legend-dot legend-primary"></span> Orders</span>
+        </div>
+        <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Insights -->
+    <section id="insights" class="grid-4" aria-label="Derived insights"></section>
+
+    <footer id="footer"></footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
